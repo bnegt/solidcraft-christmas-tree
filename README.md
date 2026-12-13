@@ -19,7 +19,12 @@ inner corners to its own radius.
 
 Each run adds a new tree at the origin; move one before making the next.
 
-## Build and install
+## Install
+
+In SolidCraft: **Preferences › Plugins › Install from URL…**, paste
+`bnegt/solidcraft-christmas-tree`, review and install. It asks for no permissions.
+
+## Build from source
 
 ```sh
 ./build.sh      # Docker; writes christmas-tree.zip
@@ -32,3 +37,7 @@ cargo test      # 600 random settings: no outline may cross itself
 `package/christmas-tree/plugin.json` the dialog.
 
 `wit/plugin.wit` is the plugin interface from [SolidCraft](https://github.com/tangency-labs/solidcraft) v0.61.0 (MIT OR Apache-2.0).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

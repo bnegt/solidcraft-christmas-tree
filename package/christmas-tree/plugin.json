@@ -1,0 +1,143 @@
+{
+  "id": "christmas-tree",
+  "name": "Christmas Tree",
+  "version": "0.1.1",
+  "description": "Makes a flat Christmas tree with branches, needles, star cut-outs and a trunk, ready to cut from a board.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "christmas-tree.wasm",
+    "commands": [
+      "timeline.add",
+      "solid.extrude",
+      "view.fit"
+    ],
+    "entries": [
+      {
+        "name": "tree",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Create tree",
+          "properties": {
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "default": 600,
+              "minimum": 50,
+              "maximum": 5000,
+              "unit": "mm",
+              "x-solidcraft-section": "Size"
+            },
+            "width": {
+              "type": "number",
+              "title": "Width",
+              "default": 360,
+              "minimum": 30,
+              "maximum": 3000,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Board thickness",
+              "default": 6,
+              "minimum": 0.5,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "branches": {
+              "type": "integer",
+              "title": "Branches per side",
+              "default": 9,
+              "minimum": 2,
+              "maximum": 25,
+              "x-solidcraft-section": "Branches"
+            },
+            "droop": {
+              "type": "number",
+              "title": "Droop (%)",
+              "default": 45,
+              "minimum": 0,
+              "maximum": 100
+            },
+            "depth": {
+              "type": "number",
+              "title": "Gap depth (%)",
+              "default": 65,
+              "minimum": 10,
+              "maximum": 100
+            },
+            "needles": {
+              "type": "integer",
+              "title": "Needles per branch",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 3
+            },
+            "irregularity": {
+              "type": "number",
+              "title": "Irregularity (%)",
+              "default": 30,
+              "minimum": 0,
+              "maximum": 100
+            },
+            "seed": {
+              "type": "integer",
+              "title": "Variation number",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "stars": {
+              "type": "integer",
+              "title": "Stars",
+              "default": 3,
+              "minimum": 0,
+              "maximum": 12,
+              "x-solidcraft-section": "Stars"
+            },
+            "star_size": {
+              "type": "number",
+              "title": "Star height",
+              "default": 50,
+              "minimum": 8,
+              "maximum": 500,
+              "unit": "mm"
+            },
+            "trunk_height": {
+              "type": "number",
+              "title": "Trunk height (0 = flat foot)",
+              "default": 60,
+              "minimum": 0,
+              "maximum": 2000,
+              "unit": "mm",
+              "x-solidcraft-section": "Trunk"
+            },
+            "trunk_width": {
+              "type": "number",
+              "title": "Trunk width",
+              "default": 45,
+              "minimum": 5,
+              "maximum": 1000,
+              "unit": "mm"
+            }
+          },
+          "title": "Christmas tree"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 5000000000,
+      "memory_mib": 64,
+      "deadline_ms": 20000
+    }
+  }
+}
